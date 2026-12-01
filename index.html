@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Pinyon+Script&family=JetBrains+Mono:wght@400&family=Hanken+Grotesk:wght@400&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Pinyon+Script&family=JetBrains+Mono:wght@400&family=Hanken+Grotesk:wght@400&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -800,11 +801,44 @@ ul { list-style: none; }
 .qa p { padding: 0 2.2rem 20px 0; max-width: 40rem; }
 
 /* Footer */
-.foot { background: var(--deep); color: var(--white); padding-top: 54px; padding-bottom: 34px; font-size: 1rem; }
-.foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 56px; }
-.foot address { font-style: normal; line-height: 1.7; }
-.foot a { text-underline-offset: 3px; }
+.foot { position: relative; background: var(--deep); color: #faf3e8; padding-top: clamp(64px, 8vw, 120px); padding-bottom: 36px; font-size: .98rem; overflow: hidden; }
+.foot-big { margin-bottom: clamp(48px, 7vw, 100px); text-align: center; }
+.foot-big p:not(.fb-sub) { margin: clamp(14px, 2vw, 28px) 0 clamp(18px, 2.4vw, 34px); line-height: 1.1; background: linear-gradient(100deg, #c93a28 0%, #ffc2b5 22%, #ff6a55 40%, #ffe4dc 52%, #ff6a55 66%, #ffb3a4 84%, #c93a28 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: fb-foil 14s ease-in-out infinite alternate; }
+.foot-big .fb-a { display: block; padding: .12em .1em .1em; font-family: "Pinyon Script", "Spectral", cursive; font-size: clamp(3rem, 1rem + 10vw, 10rem); line-height: 1.05; }
+.foot-big .fb-b { display: block; margin-top: -.1em; padding-left: .6em; font-family: "Cinzel", "Spectral", serif; font-size: clamp(1rem, .5rem + 2.6vw, 2.8rem); letter-spacing: .6em; text-transform: uppercase; }
+@keyframes fb-foil { to { background-position: 100% 0; } }
+.fb-rule { position: relative; display: block; height: 1px; max-width: min(72rem, 100%); margin-inline: auto; background: linear-gradient(90deg, transparent, rgba(255, 106, 85, .8) 18%, rgba(255, 106, 85, .8) 82%, transparent); }
+.fb-rule i { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; translate: -50% -50%; rotate: 45deg; background: var(--deep); border: 1px solid var(--coral); }
+.fb-sub { margin-top: clamp(16px, 2vw, 26px); font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: .66rem; letter-spacing: .42em; text-transform: uppercase; color: rgba(255, 106, 85, .8); }
+@media (prefers-reduced-motion: reduce) { .foot-big p:not(.fb-sub) { animation: none; } }
+@media (max-width: 640px) { .foot-big .fb-b { letter-spacing: .42em; padding-left: .42em; } .fb-sub { letter-spacing: .24em; } }
+.foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px 60px; }
+.foot-tag { margin-top: 10px; font-size: .912rem; color: #faf3e8; }
+.foot address, .foot-tag, .foot .fine { font-family: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; }
+.foot address { font-style: normal; line-height: 1.8; }
+.foot-h { display: block; margin-bottom: 8px; font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-weight: 400; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--coral); }
+.foot a { color: inherit; text-decoration-color: rgba(255, 106, 85, .6); text-underline-offset: 4px; }
 .foot a:hover { color: var(--coral); }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 44px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, .16); font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-weight: 400; text-transform: uppercase; letter-spacing: .12em; font-size: .64rem; line-height: 1.5; }
+.foot-nav a { text-decoration: none; }
+.foot-social { display: flex; gap: 22px; margin: 22px 0 0; }
+.foot-social a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: rgba(250, 243, 232, .75); text-decoration: none; font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; transition: color .2s; }
+.foot-social a:hover { color: var(--coral); }
+.foot-social svg { width: 24px; height: 24px; flex: none; border-radius: 6px; }
+/* Phones: the compact footer, as on lipinskisound.com */
+@media (max-width: 640px) {
+  .foot { font-size: .84rem; padding-top: 56px; }
+  .foot-big { margin-bottom: 44px; }
+  .foot .logo { height: 38px; }
+  .foot-tag { font-size: .78rem; margin-top: 6px; }
+  .foot-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px 18px; }
+  .foot-grid > :first-child, .foot-grid > address:first-of-type { grid-column: 1 / -1; }
+  .foot address { line-height: 1.6; }
+  .foot-h { font-size: .6rem; margin-bottom: 6px; }
+  .foot-nav { margin-top: 32px; padding-top: 20px; gap: 8px 18px; font-size: .58rem; }
+  .foot-social { margin-top: 16px; }
+  .foot .fine { font-size: .72rem; }
+}
 .fine { margin-top: 40px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .25); font-size: .88rem; line-height: 1.5; color: rgba(255, 255, 255, .78); max-width: 60rem; }
 
 /* Phones: long lists open on request, and a booking bar stays at the foot of the screen */
@@ -1287,22 +1321,18 @@ ul { list-style: none; }
 </main>
 
 <footer class="foot wrap">
+  <div class="foot-big" aria-hidden="true"><span class="fb-rule"></span><p><span class="fb-a">Timeless</span> <span class="fb-b">Analog</span></p><span class="fb-rule"><i></i></span><p class="fb-sub">Class A &middot; Since 2003</p></div>
   <div class="foot-grid">
     <div>
       <a class="wordmark" href="#top" aria-label="LIPINSKI Sound, back to top"><img class="logo" src="lipinski-logo-white.png" data-logo alt="LIPINSKI Sound" width="720" height="193"><span class="lockup" aria-hidden="true"><b>LIPINSKI</b><i></i><small>SOUND</small></span></a>
-      <p style="margin-top:10px">Hear everything. Miss nothing.</p>
+      <p class="foot-tag">Hear everything. Miss nothing.</p>
     </div>
-    <address>
-      <a data-link="email" data-text="email" href="#">Email us</a><br>
-      <a data-link="phone" data-text="phone" href="#">Call us</a><br>
-      <a data-link="site" href="#" rel="noopener">lipinskisound.com</a>
-    </address>
-    <address>
-      LIPINSKI Sound Corporation<br>
-      Washington, D.C. and Alexandria, Virginia<br>
-      Founded 2003, Bethesda, Maryland
-    </address>
+    <address><b class="foot-h">Write to us</b><a href="mailto:getinfo@lipinskisound.com">getinfo@lipinskisound.com</a><br><a href="https://www.facebook.com/profile.php?id=100057474437246" rel="noopener">Facebook</a> &middot; <a href="https://www.instagram.com/lukaslipinski/" rel="noopener">Instagram</a></address>
+<address><b class="foot-h">European office</b>LIPINSKI Sound<br>Mickiewicza 18/46<br>01-517 Warsaw, Poland<br><a href="tel:+31630487338">+31 6 30 487 338</a></address>
+<address><b class="foot-h">U.S. office</b>LIPINSKI Sound Corporation<br>4111 Connecticut Ave. NW, Suite 204<br>Washington, D.C. 20008<br><a href="tel:+19172099269">(917) 209-9269</a></address>
   </div>
+  <nav class="foot-nav" aria-label="Footer"><a href="https://lipinskisound.com/company/#background">Intro</a><a href="https://lipinskisound.com/highendhifi/">Hi-Fi</a><a href="https://lipinskisound.com/products/">Products</a><a href="https://lipinskisound.com/professional/">Professional</a><a href="https://lipinskisound.com/surround/">Immersive</a><a href="https://lipinskisound.com/LipinskiRoyal/">Record Store</a><a href="https://lipinskisound.com/reviews/">Reviews</a><a href="https://lipinskisound.com/testimonials/">Testimonials</a><a href="https://lipinskisound.com/philosophy/">Philosophy</a><a href="https://lipinskisound.com/news/">News</a><a href="https://lipinskisound.com/company/">Milestones</a><a href="https://lipinskisound.com/contact-us/">Contact</a><a href="https://lipinskisound.com/Lipinski-Sound-Brochure.pdf" rel="noopener">Catalogue (PDF)</a><a href="https://lipinskisound.com/" rel="noopener">lipinskisound.com</a></nav>
+  <p class="foot-social"><a href="https://www.facebook.com/profile.php?id=100057474437246" rel="noopener" aria-label="LIPINSKI Sound on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M13.4 24v-8.6h2.9l.45-3.4H13.4V9.9c0-.95.27-1.6 1.65-1.6h1.75V5.25c-.3-.04-1.35-.13-2.55-.13-2.5 0-4.25 1.53-4.25 4.35v2.53H7.2v3.4H10V24z" fill="#fff"/></svg><span>Facebook</span></a><a href="https://www.instagram.com/lukaslipinski/" rel="noopener" aria-label="LIPINSKI Sound on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1.05" fill="#fff"/></svg><span>Instagram</span></a></p>
   <p class="fine">© <span id="year">2026</span> LIPINSKI Sound Corporation. LIPINSKI Square is a trademark of LIPINSKI Sound Corporation. LIPINSKI Sound is an independent company and is not affiliated with, sponsored by or endorsed by Art Basel or MCH Group.</p>
 </footer>
 
